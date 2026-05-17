@@ -1,0 +1,13 @@
+ipAddressPool:
+  name: bgp-pool
+  addresses:
+    - 10.100.0.0/24
+
+bgpPeer:
+  name: frr-router
+  myASN: 64513
+  peerASN: 64512
+  peerAddress: 172.20.0.254
+
+bgpAdvertisement:
+  name: bgp-advertisement

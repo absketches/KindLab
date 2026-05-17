@@ -1,0 +1,9 @@
+apiVersion: metallb.io/v1beta2
+kind: BGPPeer
+metadata:
+  name: {{ .Values.bgpPeer.name }}
+  namespace: metallb-system
+spec:
+  myASN: {{ .Values.bgpPeer.myASN }}
+  peerASN: {{ .Values.bgpPeer.peerASN }}
+  peerAddress: {{ .Values.bgpPeer.peerAddress | quote }}

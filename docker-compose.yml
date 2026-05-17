@@ -1,0 +1,15 @@
+services:
+  frr-router:
+    image: frrouting/frr:latest
+    container_name: frr-router
+    privileged: true
+    networks:
+      bgp-lab:
+        ipv4_address: 172.20.0.254
+    volumes:
+      - ./frr/frr.conf:/etc/frr/frr.conf
+      - ./frr/daemons:/etc/frr/daemons
+
+networks:
+  bgp-lab:
+    external: true
