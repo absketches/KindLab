@@ -1,6 +1,6 @@
 services:
   frr-router:
-    image: frrouting/frr:latest
+    image: frrouting/frr:9.1
     container_name: frr-router
     privileged: true
     networks:
