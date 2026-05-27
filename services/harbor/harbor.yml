@@ -1,0 +1,54 @@
+hostname: harbor.local
+
+http:
+  port: 8088
+
+harbor_admin_password: ChangeMe_Harbor12345
+
+database:
+  password: ChangeMe_Root12345
+  max_idle_conns: 100
+  max_open_conns: 900
+  conn_max_lifetime: 5m
+  conn_max_idle_time: 0
+
+data_volume: /Users/basu/platform-bgp-lab/services/harbor/data
+
+trivy:
+  ignore_unfixed: false
+  skip_update: false
+  skip_java_db_update: false
+  offline_scan: false
+  security_check: vuln
+  insecure: false
+  timeout: 5m0s
+
+jobservice:
+  max_job_workers: 2
+  max_job_duration_hours: 24
+  job_loggers:
+    - STD_OUTPUT
+    - FILE
+  logger_sweeper_duration: 1
+
+notification:
+  webhook_job_max_retry: 3
+  webhook_job_http_client_timeout: 3
+
+log:
+  level: info
+  local:
+    rotate_count: 10
+    rotate_size: 50M
+    location: /Users/basu/platform-bgp-lab/services/harbor/log
+
+proxy:
+  http_proxy:
+  https_proxy:
+  no_proxy: 127.0.0.1,localhost,.local,core,registry
+  components:
+    - core
+    - jobservice
+    - trivy
+
+_version: 2.14.0

@@ -7,7 +7,7 @@ spec:
   project: default
 
   source:
-    repoURL: https://github.com/absketches/KindLab.git
+    repoURL: http://host.docker.internal:3000/basuabhi/platform-bgp-lab.git
     targetRevision: main
     path: demo/demo-app-chart
     helm:

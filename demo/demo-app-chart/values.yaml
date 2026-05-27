@@ -1,7 +1,7 @@
 replicaCount: 3
 
 image:
-  repository: demo-app
+  repository: host.docker.internal:8088/demo/demo-app
   tag: "0.1.2"
   pullPolicy: IfNotPresent
 

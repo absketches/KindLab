@@ -1,0 +1,4 @@
+server = "http://host.docker.internal:8088"
+
+[host."http://host.docker.internal:8088"]
+  capabilities = ["pull", "resolve"]

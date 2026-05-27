@@ -1,0 +1,28 @@
+services:
+  gitea:
+    image: docker.gitea.com/gitea:1.26.2-rootless
+    container_name: lab-gitea
+    restart: unless-stopped
+    environment:
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__server__DOMAIN: gitea.local
+      GITEA__server__ROOT_URL: http://gitea.local:3000/
+      GITEA__server__SSH_DOMAIN: gitea.local
+      GITEA__server__SSH_PORT: "2222"
+      GITEA__server__START_SSH_SERVER: "true"
+    ports:
+      - "3000:3000"
+      - "2222:2222"
+    volumes:
+      - gitea-data:/var/lib/gitea
+      - gitea-config:/etc/gitea
+    networks:
+      - lab-services
+
+volumes:
+  gitea-data:
+  gitea-config:
+
+networks:
+  lab-services:
+    external: true

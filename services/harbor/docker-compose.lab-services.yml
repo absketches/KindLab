@@ -1,0 +1,40 @@
+services:
+  log:
+    networks:
+      - lab-services
+
+  registry:
+    networks:
+      - lab-services
+
+  registryctl:
+    networks:
+      - lab-services
+
+  postgresql:
+    networks:
+      - lab-services
+
+  core:
+    networks:
+      - lab-services
+
+  portal:
+    networks:
+      - lab-services
+
+  jobservice:
+    networks:
+      - lab-services
+
+  redis:
+    networks:
+      - lab-services
+
+  proxy:
+    networks:
+      - lab-services
+
+networks:
+  lab-services:
+    external: true

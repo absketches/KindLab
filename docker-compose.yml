@@ -1,6 +1,6 @@
 services:
   frr-router:
-    image: frrouting/frr:9.1
+    image: quay.io/frrouting/frr:9.1.0
     container_name: frr-router
     privileged: true
     networks:

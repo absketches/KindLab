@@ -5,5 +5,19 @@ networking:
   apiServerAddress: "127.0.0.1"
 nodes:
   - role: control-plane
+    extraMounts:
+      - hostPath: kind/certs.d
+        containerPath: /etc/containerd/certs.d
   - role: worker
+    extraMounts:
+      - hostPath: kind/certs.d
+        containerPath: /etc/containerd/certs.d
   - role: worker
+    extraMounts:
+      - hostPath: kind/certs.d
+        containerPath: /etc/containerd/certs.d
+
+containerdConfigPatches:
+  - |-
+    [plugins."io.containerd.grpc.v1.cri".registry]
+      config_path = "/etc/containerd/certs.d"
